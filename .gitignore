@@ -1,0 +1,53 @@
+# Environment
+.env
+.venv/
+venv/
+.venv
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Linting/Type checking
+.mypy_cache/
+.ruff_cache/
+.ruff_cache
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Logs
+logs/
+*.log
+
+# Data (keep sample data)
+# data/sample_rules.json
+# data/sample_patient_template.yaml
+
+# Reports
+reports/
+test_output/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Round metadata (do not publish)
+score.json

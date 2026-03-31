@@ -1,0 +1,242 @@
+# 患者数据模板
+# 用于 PatientGenerator 生成模拟患者记录
+
+scenarios:
+  general_surgery:
+    name: "普外手术"
+    department: "普通外科"
+    admission_diagnosis_options:
+      - "胆囊结石"
+      - "阑尾炎"
+      - "腹股沟疝"
+      - "甲状腺结节"
+      - "乳腺肿瘤"
+      - "结肠癌"
+      - "胃癌"
+      - "直肠息肉"
+    surgery_options:
+      - "腹腔镜胆囊切除术"
+      - "阑尾切除术"
+      - "无张力疝修补术"
+      - "甲状腺部分切除术"
+      - "乳腺肿块切除术"
+      - "结肠癌根治术"
+      - "胃癌根治术"
+      - "直肠息肉切除术"
+    gender_ratio:
+      male: 0.5
+      female: 0.5
+    age_range: [25, 75]
+    common_comorbidities:
+      - "高血压"
+      - "糖尿病"
+      - "冠心病"
+      - "慢性胃炎"
+      - "脂肪肝"
+    allergy_options:
+      - "无"
+      - "青霉素"
+      - "头孢菌素"
+      - "磺胺类"
+      - "海鲜"
+      - "碘伏"
+    discharge_diagnosis_variants:
+      - "单纯性"
+      - "化脓性"
+      - "坏疽性"
+      - "慢性"
+      - "急性发作"
+      - "结石性"
+
+  orthopedics:
+    name: "骨科手术"
+    department: "骨科"
+    admission_diagnosis_options:
+      - "股骨颈骨折"
+      - "桡骨远端骨折"
+      - "腰椎间盘突出"
+      - "膝关节骨关节炎"
+      - "肩周炎"
+      - "颈椎病"
+      - "骨质疏松性骨折"
+      - "骨盆骨折"
+    surgery_options:
+      - "全髋关节置换术"
+      - "股骨骨折内固定术"
+      - "椎间盘切除术"
+      - "膝关节镜手术"
+      - "肩关节镜手术"
+      - "颈椎前路减压融合术"
+      - "骨质疏松椎体成形术"
+    gender_ratio:
+      male: 0.6
+      female: 0.4
+    age_range: [45, 85]
+    common_comorbidities:
+      - "骨质疏松"
+      - "高血压"
+      - "糖尿病"
+      - "类风湿性关节炎"
+      - "慢性支气管炎"
+    allergy_options:
+      - "无"
+      - "青霉素"
+      - "NSAIDs类药物"
+      - "金属过敏"
+      - "局麻药过敏"
+    discharge_diagnosis_variants:
+      - "闭合性"
+      - "开放性"
+      - "陈旧性"
+      - "新鲜"
+      - "复杂性"
+
+  cardiology:
+    name: "心内科住院"
+    department: "心血管内科"
+    admission_diagnosis_options:
+      - "冠心病"
+      - "心绞痛"
+      - "心房颤动"
+      - "心力衰竭"
+      - "高血压危象"
+      - "急性心肌梗死"
+      - "室性早搏"
+      - "病态窦房结综合征"
+    surgery_options:
+      - "冠状动脉造影"
+      - "PCI术（经皮冠状动脉介入治疗）"
+      - "起搏器植入术"
+      - "射频消融术"
+      - "心脏电复律"
+    gender_ratio:
+      male: 0.65
+      female: 0.35
+    age_range: [50, 80]
+    common_comorbidities:
+      - "高脂血症"
+      - "糖尿病"
+      - "肥胖"
+      - "吸烟史"
+      - "高尿酸血症"
+    allergy_options:
+      - "无"
+      - "阿司匹林"
+      - "他汀类药物"
+      - "造影剂"
+      - "氯吡格雷"
+    discharge_diagnosis_variants:
+      - "稳定型"
+      - "不稳定型"
+      - "急性"
+      - "慢性"
+      - "陈旧性"
+
+  obstetrics:
+    name: "产科分娩"
+    department: "产科"
+    admission_diagnosis_options:
+      - "孕足月待产"
+      - "前置胎盘"
+      - "胎膜早破"
+      - "妊娠期高血压"
+      - "胎儿宫内窘迫"
+      - "双胎妊娠"
+      - "疤痕子宫"
+      - "妊娠期糖尿病"
+    surgery_options:
+      - "剖宫产术"
+      - "会阴侧切缝合术"
+      - "人工剥离胎盘术"
+      - "子宫动脉结扎术"
+      - "B-Lynch缝合术"
+    gender_ratio:
+      male: 0.5
+      female: 0.5
+    age_range: [20, 40]
+    common_comorbidities:
+      - "妊娠期糖尿病"
+      - "妊娠期高血压"
+      - "胎位异常"
+      - "脐带绕颈"
+      - "羊水过少"
+    allergy_options:
+      - "无"
+      - "青霉素"
+      - "麻醉药物"
+      - "缩宫素"
+      - "硫酸镁"
+    discharge_diagnosis_variants:
+      - "顺产"
+      - "剖宫产"
+      - "早产"
+      - "足月"
+      - "过期妊娠"
+
+  icu:
+    name: "ICU转入"
+    department: "重症医学科"
+    admission_diagnosis_options:
+      - "多器官功能障碍综合征"
+      - "重症肺炎"
+      - "感染性休克"
+      - "急性呼吸窘迫综合征"
+      - "急性胰腺炎"
+      - "急性肝衰竭"
+      - "急性肾损伤"
+      - "脓毒症"
+    surgery_options:
+      - "气管插管"
+      - "中心静脉置管"
+      - "机械通气"
+      - "血液净化"
+      - "胸腔穿刺引流"
+      - "腹腔穿刺引流"
+    gender_ratio:
+      male: 0.55
+      female: 0.45
+    age_range: [30, 80]
+    common_comorbidities:
+      - "慢性支气管炎"
+      - "肾功能不全"
+      - "肝硬化"
+      - "免疫抑制状态"
+      - "长期卧床"
+    allergy_options:
+      - "无"
+      - "多种药物过敏"
+      - "抗生素过敏"
+      - "镇静药物过敏"
+    discharge_diagnosis_variants:
+      - "危重"
+      - "病危"
+      - "抢救后稳定"
+      - "家属放弃治疗"
+
+# 全局默认值（适用于所有场景）
+global_defaults:
+  blood_types:
+    - "A型"
+    - "B型"
+    - "O型"
+    - "AB型"
+    - "Rh阳性"
+    - "Rh阴性"
+  payment_methods:
+    - "医保"
+    - "自费"
+    - "公费医疗"
+    - "商业保险"
+    - "新农合"
+  discharge_conditions:
+    - "治愈"
+    - "好转"
+    - "稳定"
+    - "未愈"
+    - "死亡"
+    - "转院"
+  nursing_levels:
+    - "特级护理"
+    - "一级护理"
+    - "二级护理"
+    - "三级护理"

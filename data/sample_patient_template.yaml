@@ -1,0 +1,822 @@
+# 示例患者数据模板
+# 用于 QA 渗透测试系统的端到端演示
+# 包含 5 种典型入院场景，每种场景 2 个变体
+# 格式与 AdversarialGenerator 兼容
+
+scenarios:
+  # ============================================================
+  # 场景 1：普外手术（2个变体）
+  # ============================================================
+  general_surgery_variant_1:
+    scenario: "普外手术"
+    department: "普通外科"
+    # 完整患者基本信息
+    patient_id: "P001"
+    name: "张伟"
+    gender: "男"
+    age: 52
+    id_number: "310101197401011234"
+    blood_type: "A型"
+    admission_date: "2026-03-15"
+    admission_time: "09:30"
+    discharge_date: "2026-03-22"
+    chief_complaint: "反复右上腹痛伴恶心3天，加重1天"
+    admission_diagnosis: "胆囊结石伴急性胆囊炎"
+    discharge_diagnosis: "胆囊结石伴慢性胆囊炎"
+    surgery_performed: "腹腔镜胆囊切除术"
+    surgery_date: "2026-03-16"
+    attending_physician: "李明"
+    consulting_physician: "王芳"
+    department: "普通外科"
+    room_number: "3楼东病房301床"
+    payment_method: "医保"
+    allergy_history: "无"
+    comorbidities:
+      - "高血压病2级"
+      - "2型糖尿病"
+    # 过敏史（无过敏）
+    allergy_records: []
+    # 会诊相关（用于对抗性测试）
+    consultation_requests:
+      - department: "心内科"
+        request_date: "2026-03-15"
+        reason: "患者有高血压病史，术前评估心脏功能"
+        status: "requested"
+    consultations: []
+    # 知情同意书
+    informed_consents:
+      - type: "手术知情同意书"
+        signed: true
+        date: "2026-03-15"
+      - type: "麻醉知情同意书"
+        signed: true
+        date: "2026-03-15"
+      - type: "输血知情同意书"
+        signed: false
+    # 病程记录
+    medical_records:
+      - type: "入院记录"
+        time: "2026-03-15T09:30"
+        content: "患者因\"反复右上腹痛伴恶心3天\"入院。查体：腹软，右上腹压痛，无反跳痛，Murphy征阳性。急诊B超示：胆囊结石，胆囊壁增厚。拟行腹腔镜胆囊切除术。"
+        author: "李明"
+      - type: "病程记录"
+        time: "2026-03-16T08:00"
+        content: "术前准备已完成，患者签署手术知情同意书。无手术禁忌证，今日行腹腔镜胆囊切除术。"
+        author: "李明"
+      - type: "手术记录"
+        time: "2026-03-16T10:00"
+        content: "手术顺利，术中出血约50ml，术后患者安返病房。"
+        author: "李明"
+      - type: "术后病程"
+        time: "2026-03-16T14:00"
+        content: "患者术后生命体征平稳，切口敷料干燥，继续抗感染、补液治疗。"
+        author: "李明"
+      - type: "出院记录"
+        time: "2026-03-22T10:00"
+        content: "患者恢复良好，腹部切口愈合良好，无发热黄疸，准予今日出院。"
+        author: "李明"
+    # 护理记录
+    nursing_records:
+      - time: "2026-03-15T10:00"
+        level: "二级护理"
+        content: "腹痛待查，遵医嘱给予禁食、抗感染治疗"
+      - time: "2026-03-16T09:00"
+        level: "一级护理"
+        content: "术前准备完善，陪同入手术室"
+      - time: "2026-03-16T13:00"
+        level: "一级护理"
+        content: "术后返回病房，生命体征平稳，切口敷料干燥"
+    # 医嘱记录
+    orders:
+      - time: "2026-03-15T09:45"
+        type: "长期"
+        content: "禁食、抗感染、补液"
+      - time: "2026-03-16T09:00"
+        type: "术前"
+        content: "术前用药：阿托品0.5mg im"
+    # 出院带药
+    discharge_medications:
+      - name: "头孢克肟胶囊"
+        dosage: "0.1g"
+        frequency: "bid"
+        duration: "7天"
+    discharge_condition: "治愈"
+    discharge_instructions: "注意休息，低脂饮食，1周后门诊复查"
+
+  general_surgery_variant_2:
+    scenario: "普外手术"
+    department: "普通外科"
+    patient_id: "P002"
+    name: "刘芳"
+    gender: "女"
+    age: 38
+    id_number: "310101198801022345"
+    blood_type: "O型"
+    admission_date: "2026-03-10"
+    admission_time: "14:20"
+    discharge_date: "2026-03-17"
+    chief_complaint: "转移性右下腹痛12小时"
+    admission_diagnosis: "急性阑尾炎"
+    discharge_diagnosis: "急性化脓性阑尾炎"
+    surgery_performed: "阑尾切除术"
+    surgery_date: "2026-03-10"
+    attending_physician: "赵强"
+    consulting_physician: "陈静"
+    room_number: "3楼东病房305床"
+    payment_method: "医保"
+    allergy_history: "无"
+    comorbidities: []
+    consultation_requests:
+      - department: "麻醉科"
+        request_date: "2026-03-10"
+        reason: "术前评估"
+        status: "requested"
+    consultations: []
+    informed_consents:
+      - type: "手术知情同意书"
+        signed: true
+        date: "2026-03-10"
+      - type: "麻醉知情同意书"
+        signed: true
+        date: "2026-03-10"
+      - type: "输血知情同意书"
+        signed: true
+        date: "2026-03-10"
+    medical_records:
+      - type: "入院记录"
+        time: "2026-03-10T14:20"
+        content: "患者因\"转移性右下腹痛12小时\"入院。查体：右下腹压痛、反跳痛明显，体温38.5℃。血常规：WBC 12.5×10^9/L。诊断：急性阑尾炎。急诊行阑尾切除术。"
+        author: "赵强"
+      - type: "手术记录"
+        time: "2026-03-10T16:00"
+        content: "阑尾切除术顺利完成，术中发现阑尾已化脓，予以冲洗腹腔。"
+        author: "赵强"
+    nursing_records:
+      - time: "2026-03-10T15:00"
+        level: "二级护理"
+        content: "密切观察腹痛及体温变化"
+    orders:
+      - time: "2026-03-10T14:30"
+        type: "长期"
+        content: "禁食、抗感染、补液"
+    discharge_medications:
+      - name: "甲硝唑片"
+        dosage: "0.4g"
+        frequency: "tid"
+        duration: "5天"
+    discharge_condition: "治愈"
+    discharge_instructions: "注意饮食卫生，1月内避免剧烈运动"
+
+  # ============================================================
+  # 场景 2：骨科手术（2个变体）
+  # ============================================================
+  orthopedics_variant_1:
+    scenario: "骨科手术"
+    department: "骨科"
+    patient_id: "P003"
+    name: "王建国"
+    gender: "男"
+    age: 65
+    id_number: "310101196101033456"
+    blood_type: "B型"
+    admission_date: "2026-03-08"
+    admission_time: "08:45"
+    discharge_date: "2026-03-15"
+    chief_complaint: "摔伤致左髋部疼痛、活动受限3小时"
+    admission_diagnosis: "左股骨颈骨折"
+    discharge_diagnosis: "左股骨颈骨折（Garden III型）"
+    surgery_performed: "全髋关节置换术"
+    surgery_date: "2026-03-09"
+    attending_physician: "孙磊"
+    consulting_physician: "周涛"
+    room_number: "5楼骨科病房501床"
+    payment_method: "医保"
+    allergy_history: "无"
+    comorbidities:
+      - "骨质疏松症"
+      - "高血压病2级"
+      - "2型糖尿病"
+    consultation_requests:
+      - department: "心内科"
+        request_date: "2026-03-08"
+        reason: "高血压、糖尿病病史，评估手术风险"
+        status: "requested"
+      - department: "麻醉科"
+        request_date: "2026-03-08"
+        reason: "术前评估"
+        status: "requested"
+    consultations: []
+    informed_consents:
+      - type: "手术知情同意书"
+        signed: true
+        date: "2026-03-08"
+      - type: "麻醉知情同意书"
+        signed: true
+        date: "2026-03-08"
+      - type: "输血知情同意书"
+        signed: true
+        date: "2026-03-08"
+      - type: "植入物知情同意书"
+        signed: true
+        date: "2026-03-08"
+    medical_records:
+      - type: "入院记录"
+        time: "2026-03-08T08:45"
+        content: "患者因\"摔伤致左髋部疼痛、活动受限3小时\"入院。查体：左下肢短缩、外旋畸形，左髋部压痛，可及骨擦音。X线示：左股骨颈骨折。既往有骨质疏松、高血压、糖尿病史。拟行全髋关节置换术。"
+        author: "孙磊"
+      - type: "病程记录"
+        time: "2026-03-08T16:00"
+        content: "心内科会诊意见：血压、血糖控制可，无手术禁忌。完善术前检查，拟明日手术。"
+        author: "孙磊"
+      - type: "手术记录"
+        time: "2026-03-09T09:00"
+        content: "全髋关节置换术顺利完成，术中出血约300ml，术后患者安返病房。"
+        author: "孙磊"
+      - type: "术后病程"
+        time: "2026-03-09T18:00"
+        content: "患者术后生命体征平稳，患肢末梢血运良好，继续抗感染、抗凝治疗。"
+        author: "孙磊"
+    nursing_records:
+      - time: "2026-03-08T10:00"
+        level: "一级护理"
+        content: "卧床休息，患肢制动"
+      - time: "2026-03-09T10:00"
+        level: "特别护理"
+        content: "术后生命体征监测，患肢抬高制动"
+    orders:
+      - time: "2026-03-08T09:00"
+        type: "长期"
+        content: "降压药、降糖药继续服用"
+      - time: "2026-03-09T09:30"
+        type: "术后"
+        content: "抗感染、抗凝、止痛"
+    discharge_medications:
+      - name: "利伐沙班片"
+        dosage: "10mg"
+        frequency: "qd"
+        duration: "35天"
+    discharge_condition: "好转"
+    discharge_instructions: "扶拐部分负重行走，1月后门诊复查"
+
+  orthopedics_variant_2:
+    scenario: "骨科手术"
+    department: "骨科"
+    patient_id: "P004"
+    name: "陈秀英"
+    gender: "女"
+    age: 72
+    id_number: "310101195401044567"
+    blood_type: "AB型"
+    admission_date: "2026-03-05"
+    admission_time: "11:30"
+    discharge_date: "2026-03-19"
+    chief_complaint: "腰背部疼痛伴左下肢麻木3月，加重1周"
+    admission_diagnosis: "腰椎间盘突出症（L4/5）"
+    discharge_diagnosis: "腰椎间盘突出症（L4/5）"
+    surgery_performed: "椎间盘切除术"
+    surgery_date: "2026-03-07"
+    attending_physician: "吴斌"
+    consulting_physician: "郑伟"
+    room_number: "5楼骨科病房512床"
+    payment_method: "新农合"
+    allergy_history: "青霉素"
+    comorbidities:
+      - "类风湿性关节炎"
+      - "慢性支气管炎"
+    consultation_requests:
+      - department: "麻醉科"
+        request_date: "2026-03-05"
+        reason: "术前评估"
+        status: "requested"
+    consultations: []
+    informed_consents:
+      - type: "手术知情同意书"
+        signed: true
+        date: "2026-03-06"
+      - type: "麻醉知情同意书"
+        signed: true
+        date: "2026-03-06"
+      - type: "输血知情同意书"
+        signed: false
+    medical_records:
+      - type: "入院记录"
+        time: "2026-03-05T11:30"
+        content: "患者因\"腰背部疼痛伴左下肢麻木3月\"入院。查体：腰4-5椎旁压痛，左小腿外侧感觉减退，左足拇指背伸力下降。MRI示：L4/5椎间盘向左后突出，神经根受压。诊断：腰椎间盘突出症。择期行椎间盘切除术。"
+        author: "吴斌"
+      - type: "病程记录"
+        time: "2026-03-06T10:00"
+        content: "术前检查结果回报，无手术禁忌，患者签字同意手术，定于明日行椎间盘切除术。"
+        author: "吴斌"
+    nursing_records:
+      - time: "2026-03-05T12:00"
+        level: "二级护理"
+        content: "睡硬板床，避免弯腰负重"
+    orders:
+      - time: "2026-03-05T12:30"
+        type: "长期"
+        content: "止痛、神经营养药物治疗"
+    discharge_medications:
+      - name: "甲钴胺片"
+        dosage: "0.5mg"
+        frequency: "tid"
+        duration: "1月"
+    discharge_condition: "好转"
+    discharge_instructions: "避免弯腰负重，适度腰背肌锻炼，定期复查"
+
+  # ============================================================
+  # 场景 3：心内科住院（2个变体）
+  # ============================================================
+  cardiology_variant_1:
+    scenario: "心内科住院"
+    department: "心血管内科"
+    patient_id: "P005"
+    name: "李建华"
+    gender: "男"
+    age: 58
+    id_number: "310101196801055678"
+    blood_type: "A型"
+    admission_date: "2026-03-12"
+    admission_time: "07:50"
+    discharge_date: "2026-03-18"
+    chief_complaint: "反复胸闷、心悸1周，加重伴胸痛2小时"
+    admission_diagnosis: "冠心病、急性冠脉综合征？"
+    discharge_diagnosis: "不稳定型心绞痛"
+    surgery_performed: "冠状动脉造影+PCI术"
+    surgery_date: "2026-03-13"
+    attending_physician: "张华"
+    consulting_physician: "刘洋"
+    room_number: "6楼心内科病房603床"
+    payment_method: "医保"
+    allergy_history: "无"
+    comorbidities:
+      - "2型糖尿病"
+      - "高脂血症"
+      - "吸烟史"
+    consultation_requests:
+      - department: "内分泌科"
+        request_date: "2026-03-12"
+        reason: "糖尿病血糖控制方案调整"
+        status: "requested"
+      - department: "麻醉科"
+        request_date: "2026-03-12"
+        reason: "冠脉造影术前评估"
+        status: "requested"
+    consultations: []
+    informed_consents:
+      - type: "手术知情同意书"
+        signed: true
+        date: "2026-03-12"
+      - type: "造影剂知情同意书"
+        signed: true
+        date: "2026-03-12"
+      - type: "麻醉知情同意书"
+        signed: true
+        date: "2026-03-12"
+    medical_records:
+      - type: "入院记录"
+        time: "2026-03-12T07:50"
+        content: "患者因\"反复胸闷、心悸1周\"入院。入院前2小时胸痛再发，持续不缓解。查体：BP 150/95mmHg，心率88次/分，律齐。心电图：V1-V4 ST段压低。肌钙蛋白I 0.08ng/ml（↑）。既往有糖尿病、高脂血症史。拟行冠脉造影明确诊断。"
+        author: "张华"
+      - type: "病程记录"
+        time: "2026-03-12T18:00"
+        content: "患者胸痛较前缓解，生命体征平稳。继续抗血小板、抗凝、降脂、降糖治疗。明日行冠脉造影检查。"
+        author: "张华"
+      - type: "手术记录"
+        time: "2026-03-13T10:00"
+        content: "冠脉造影示：前降支中段狭窄约75%，行药物球囊扩张术。术后患者无不适，安返病房。"
+        author: "张华"
+      - type: "术后病程"
+        time: "2026-03-13T18:00"
+        content: "患者术后生命体征平稳，穿刺部位无血肿，继续抗血小板治疗。"
+        author: "张华"
+    nursing_records:
+      - time: "2026-03-12T08:00"
+        level: "一级护理"
+        content: "心电监护，绝对卧床休息"
+      - time: "2026-03-12T20:00"
+        level: "一级护理"
+        content: "胸痛缓解，生命体征平稳"
+    orders:
+      - time: "2026-03-12T08:15"
+        type: "长期"
+        content: "阿司匹林100mg qd、氯吡格雷75mg qd、阿托伐他汀20mg qn"
+      - time: "2026-03-13T09:30"
+        type: "术前"
+        content: "术前用药：氯吡格雷300mg"
+    discharge_medications:
+      - name: "阿司匹林肠溶片"
+        dosage: "100mg"
+        frequency: "qd"
+        duration: "长期"
+      - name: "氯吡格雷片"
+        dosage: "75mg"
+        frequency: "qd"
+        duration: "12月"
+      - name: "阿托伐他汀钙片"
+        dosage: "20mg"
+        frequency: "qn"
+        duration: "长期"
+    discharge_condition: "好转"
+    discharge_instructions: "低脂饮食，适度活动，1月后门诊复查肝肾功能及血脂"
+
+  cardiology_variant_2:
+    scenario: "心内科住院"
+    department: "心血管内科"
+    patient_id: "P006"
+    name: "赵美玲"
+    gender: "女"
+    age: 62
+    id_number: "310101196401066789"
+    blood_type: "O型"
+    admission_date: "2026-03-18"
+    admission_time: "16:00"
+    discharge_date: "2026-03-25"
+    chief_complaint: "阵发性心悸、胸闷2月余"
+    admission_diagnosis: "心房颤动"
+    discharge_diagnosis: "持续性心房颤动"
+    surgery_performed: "射频消融术"
+    surgery_date: "2026-03-20"
+    attending_physician: "杨明"
+    consulting_physician: "黄磊"
+    room_number: "6楼心内科病房608床"
+    payment_method: "医保"
+    allergy_history: "造影剂"
+    comorbidities:
+      - "高血压病2级"
+      - "肥胖"
+    consultation_requests:
+      - department: "麻醉科"
+        request_date: "2026-03-18"
+        reason: "射频消融术全身麻醉评估"
+        status: "requested"
+    consultations: []
+    informed_consents:
+      - type: "手术知情同意书"
+        signed: true
+        date: "2026-03-19"
+      - type: "麻醉知情同意书"
+        signed: true
+        date: "2026-03-19"
+      - type: "输血知情同意书"
+        signed: false
+    medical_records:
+      - type: "入院记录"
+        time: "2026-03-18T16:00"
+        content: "患者因\"阵发性心悸、胸闷2月余\"入院。既往有高血压、肥胖史。查体：心率不齐，心房颤动动，心室率约110次/分。ECG：心房颤动。心脏超声：左房增大，余心腔大小正常。诊断：心房颤动。拟行射频消融术。"
+        author: "杨明"
+      - type: "病程记录"
+        time: "2026-03-19T10:00"
+        content: "术前检查完善，无射频消融手术禁忌，患者及家属签署手术知情同意书，定于明日行射频消融术。"
+        author: "杨明"
+      - type: "手术记录"
+        time: "2026-03-20T09:00"
+        content: "三维标测下行房颤射频消融术，双侧肺静脉隔离完成，手术时间约2.5小时，术中患者恢复窦性心律。"
+        author: "杨明"
+    nursing_records:
+      - time: "2026-03-18T17:00"
+        level: "二级护理"
+        content: "心电监护，卧床休息"
+    orders:
+      - time: "2026-03-18T16:30"
+        type: "长期"
+        content: "华法林2.5mg qd（监测INR）、倍他乐克12.5mg bid"
+    discharge_medications:
+      - name: "华法林片"
+        dosage: "2.5mg"
+        frequency: "qd"
+        duration: "3月"
+      - name: "酒石酸美托洛尔片"
+        dosage: "25mg"
+        frequency: "bid"
+        duration: "长期"
+    discharge_condition: "好转"
+    discharge_instructions: "继续抗凝治疗，定期监测INR，门诊随访心电图"
+
+  # ============================================================
+  # 场景 4：产科分娩（2个变体）
+  # ============================================================
+  obstetrics_variant_1:
+    scenario: "产科分娩"
+    department: "产科"
+    patient_id: "P007"
+    name: "周丽娜"
+    gender: "女"
+    age: 28
+    id_number: "310101199801077890"
+    blood_type: "B型"
+    admission_date: "2026-03-20"
+    admission_time: "22:30"
+    discharge_date: "2026-03-24"
+    chief_complaint: "停经39+6周，腹痛6小时"
+    admission_diagnosis: "孕1产0，孕39+6周 LOA 待产"
+    discharge_diagnosis: "孕1产1，孕40周 LOA 顺产"
+    surgery_performed: "会阴侧切缝合术"
+    surgery_date: "2026-03-21"
+    attending_physician: "韩梅"
+    consulting_physician: "彭莉"
+    room_number: "8楼产房01床"
+    payment_method: "医保"
+    allergy_history: "无"
+    comorbidities: []
+    consultation_requests: []
+    consultations: []
+    informed_consents:
+      - type: "分娩知情同意书"
+        signed: true
+        date: "2026-03-20"
+      - type: "麻醉知情同意书"
+        signed: true
+        date: "2026-03-21"
+      - type: "输血知情同意书"
+        signed: true
+        date: "2026-03-21"
+    medical_records:
+      - type: "入院记录"
+        time: "2026-03-20T22:30"
+        content: "患者因\"停经39+6周，腹痛6小时\"入院。查体：宫高35cm，腹围100cm，胎位LOA，胎心140次/分，宫口开大3cm，先露头S-2。骨盆外测量正常。诊断：孕1产0，孕39+6周 LOA 待产。"
+        author: "韩梅"
+      - type: "产程记录"
+        time: "2026-03-21T02:15"
+        content: "宫口开全，胎头拨露，准备接生。"
+        author: "韩梅"
+      - type: "分娩记录"
+        time: "2026-03-21T02:48"
+        content: "会阴侧切下顺产一活女婴，脐带绕颈1周，阿普加评分9-10-10，量3.2kg，身长50cm。"
+        author: "韩梅"
+      - type: "产后记录"
+        time: "2026-03-21T03:30"
+        content: "产后生命体征平稳，子宫复旧好，阴道出血不多。"
+        author: "韩梅"
+      - type: "出院记录"
+        time: "2026-03-24T10:00"
+        content: "产后第3天，母子一般情况好，脐带脱落良好，会阴侧切伤口愈合良好，准予出院。"
+        author: "韩梅"
+    nursing_records:
+      - time: "2026-03-20T23:00"
+        level: "一级护理"
+        content: "待产观察，胎心监护"
+      - time: "2026-03-21T03:00"
+        level: "一级护理"
+        content: "产后生命体征监测，母婴皮肤接触，早吸吮"
+    orders:
+      - time: "2026-03-20T22:45"
+        type: "长期"
+        content: "产程观察，胎心监护"
+      - time: "2026-03-21T03:30"
+        type: "产后"
+        content: "缩宫素10u im，促进子宫复旧"
+    discharge_medications:
+      - name: "益母草颗粒"
+        dosage: "10g"
+        frequency: "bid"
+        duration: "5天"
+    discharge_condition: "治愈"
+    discharge_instructions: "注意外阴清洁，42天门诊复查，避孕2年"
+
+  obstetrics_variant_2:
+    scenario: "产科分娩"
+    department: "产科"
+    patient_id: "P008"
+    name: "吴小燕"
+    gender: "女"
+    age: 32
+    id_number: "310101199401088901"
+    blood_type: "A型"
+    admission_date: "2026-03-15"
+    admission_time: "06:15"
+    discharge_date: "2026-03-22"
+    chief_complaint: "停经38+5周，阴道流液2小时"
+    admission_diagnosis: "孕2产1，孕38+5周 LOP 待产，胎膜早破"
+    discharge_diagnosis: "孕2产2，孕39周 LOP 顺产"
+    surgery_performed: "会阴侧切缝合术"
+    surgery_date: "2026-03-15"
+    attending_physician: "林芳"
+    consulting_physician: "马莉"
+    room_number: "8楼产房03床"
+    payment_method: "自费"
+    allergy_history: "无"
+    comorbidities:
+      - "妊娠期糖尿病"
+    consultation_requests: []
+    consultations: []
+    informed_consents:
+      - type: "分娩知情同意书"
+        signed: true
+        date: "2026-03-15"
+      - type: "麻醉知情同意书"
+        signed: true
+        date: "2026-03-15"
+      - type: "输血知情同意书"
+        signed: true
+        date: "2026-03-15"
+    medical_records:
+      - type: "入院记录"
+        time: "2026-03-15T06:15"
+        content: "患者因\"停经38+5周，阴道流液2小时\"入院。查体：宫高33cm，腹围98cm，胎位LOP，胎心140次/分，宫口开大2cm，先露头S-2，羊水清。血糖偏高。诊断：孕2产1，孕38+5周 LOP 待产，胎膜早破，妊娠期糖尿病。"
+        author: "林芳"
+      - type: "产程记录"
+        time: "2026-03-15T11:30"
+        content: "宫口开全，胎头拨露，准备接生。注意监测血糖。"
+        author: "林芳"
+      - type: "分娩记录"
+        time: "2026-03-15T12:08"
+        content: "会阴侧切下顺产一活男婴，阿普加评分9-10-10，量3.5kg，身长51cm。血糖监测正常。"
+        author: "林芳"
+    nursing_records:
+      - time: "2026-03-15T06:30"
+        level: "一级护理"
+        content: "平卧位，抬高臀部，胎心监护，监测血糖"
+    orders:
+      - time: "2026-03-15T06:30"
+        type: "长期"
+        content: "抗生素预防感染，监测血糖"
+    discharge_medications:
+      - name: "头孢克肟胶囊"
+        dosage: "0.1g"
+        frequency: "bid"
+        duration: "3天"
+      - name: "益母草颗粒"
+        dosage: "10g"
+        frequency: "bid"
+        duration: "5天"
+    discharge_condition: "治愈"
+    discharge_instructions: "注意外阴清洁，42天门诊复查，继续血糖监测"
+
+  # ============================================================
+  # 场景 5：ICU转入（2个变体）
+  # ============================================================
+  icu_variant_1:
+    scenario: "ICU转入"
+    department: "重症医学科"
+    patient_id: "P009"
+    name: "马国华"
+    gender: "男"
+    age: 55
+    id_number: "310101197101099012"
+    blood_type: "O型"
+    admission_date: "2026-03-10"
+    admission_time: "14:00"
+    discharge_date: "2026-03-20"
+    chief_complaint: "发热、咳嗽5天，胸闷气促2天"
+    admission_diagnosis: "重症肺炎、急性呼吸窘迫综合征（ARDS）"
+    discharge_diagnosis: "重症肺炎、ARDS（恢复期）"
+    surgery_performed: "气管插管、机械通气"
+    surgery_date: "2026-03-10"
+    attending_physician: "郑强"
+    consulting_physician: "何刚"
+    room_number: "2楼ICU 01床"
+    payment_method: "医保"
+    allergy_history: "无"
+    comorbidities:
+      - "慢性支气管炎"
+      - "肾功能不全"
+    consultation_requests:
+      - department: "呼吸科"
+        request_date: "2026-03-10"
+        reason: "重症肺炎诊治"
+        status: "requested"
+      - department: "肾内科"
+        request_date: "2026-03-11"
+        reason: "肾功能不全评估"
+        status: "requested"
+    consultations: []
+    informed_consents:
+      - type: "病危通知书"
+        signed: true
+        date: "2026-03-10"
+      - type: "气管插管知情同意书"
+        signed: true
+        date: "2026-03-10"
+      - type: "输血知情同意书"
+        signed: true
+        date: "2026-03-11"
+    medical_records:
+      - type: "入院记录"
+        time: "2026-03-10T14:00"
+        content: "患者因\"发热、咳嗽5天，胸闷气促2天\"入院。查体：T 39.2℃，R 35次/分，SpO2 85%（未吸氧），神志模糊，双肺呼吸音低，可闻及湿啰音。血气分析：PaO2 52mmHg，PaCO2 32mmHg。胸部CT：双肺弥漫性渗出。诊断：重症肺炎、ARDS。转入ICU治疗。"
+        author: "郑强"
+      - type: "病程记录"
+        time: "2026-03-10T16:00"
+        content: "患者呼吸衰竭进行性加重，血氧难以维持，与家属沟通后行气管插管、呼吸机辅助通气。"
+        author: "郑强"
+      - type: "病程记录"
+        time: "2026-03-12T10:00"
+        content: "患者呼吸机参数逐步下调，神志转清，氧合改善，继续抗感染、器官支持治疗。"
+        author: "郑强"
+      - type: "病程记录"
+        time: "2026-03-15T10:00"
+        content: "患者成功脱机，拔出气管插管，继续高流量吸氧，抗感染方案调整。"
+        author: "郑强"
+    nursing_records:
+      - time: "2026-03-10T14:30"
+        level: "特级护理"
+        content: "持续心电监护、呼吸机辅助通气、留置中心静脉导管"
+      - time: "2026-03-15T15:00"
+        level: "一级护理"
+        content: "脱机后生命体征监测，高流量吸氧"
+    orders:
+      - time: "2026-03-10T15:00"
+        type: "长期"
+        content: "美罗培南1g q8h 抗感染、俯卧位通气、液体管理"
+      - time: "2026-03-10T15:30"
+        type: "ICU"
+        content: "呼吸机辅助通气（SIMV模式）"
+    discharge_medications:
+      - name: "头孢他啶"
+        dosage: "2g"
+        frequency: "q8h"
+        duration: "7天"
+      - name: "氨溴索"
+        dosage: "30mg"
+        frequency: "tid"
+        duration: "5天"
+    discharge_condition: "好转"
+    discharge_instructions: "门诊随访胸部CT，继续呼吸功能锻炼"
+
+  icu_variant_2:
+    scenario: "ICU转入"
+    department: "重症医学科"
+    patient_id: "P010"
+    name: "孙秀英"
+    gender: "女"
+    age: 68
+    id_number: "310101195801100123"
+    blood_type: "AB型"
+    admission_date: "2026-03-05"
+    admission_time: "20:00"
+    discharge_date: "2026-03-18"
+    chief_complaint: "腹痛腹胀3天，加重伴意识障碍1天"
+    admission_diagnosis: "急性胰腺炎、脓毒症休克"
+    discharge_diagnosis: "重症急性胰腺炎（恢复期）、多器官功能障碍"
+    surgery_performed: "腹腔穿刺引流"
+    surgery_date: "2026-03-06"
+    attending_physician: "谢军"
+    consulting_physician: "曾伟"
+    room_number: "2楼ICU 05床"
+    payment_method: "新农合"
+    allergy_history: "多种药物过敏"
+    comorbidities:
+      - "肝硬化"
+      - "免疫抑制状态"
+    consultation_requests:
+      - department: "消化科"
+        request_date: "2026-03-05"
+        reason: "急性胰腺炎诊治"
+        status: "requested"
+      - department: "感染科"
+        request_date: "2026-03-06"
+        reason: "脓毒症抗菌方案"
+        status: "requested"
+    consultations: []
+    informed_consents:
+      - type: "病危通知书"
+        signed: true
+        date: "2026-03-05"
+      - type: "腹腔穿刺知情同意书"
+        signed: true
+        date: "2026-03-06"
+      - type: "输血知情同意书"
+        signed: true
+        date: "2026-03-06"
+    medical_records:
+      - type: "入院记录"
+        time: "2026-03-05T20:00"
+        content: "患者因\"腹痛腹胀3天\"入院。查体：T 38.5℃，BP 85/55mmHg（需升压药维持），心率120次/分，神志模糊，腹部膨隆，压痛明显。血常规：WBC 18×10^9/L，血淀粉酶860U/L，脂肪酶1200U/L。CT：急性胰腺炎，周围渗出明显。诊断：重症急性胰腺炎、脓毒症休克。转入ICU。"
+        author: "谢军"
+      - type: "病程记录"
+        time: "2026-03-06T10:00"
+        content: "患者休克难以纠正，腹胀加重，腹腔压力升高，行腹腔穿刺引流，引流液呈血性。"
+        author: "谢军"
+      - type: "病程记录"
+        time: "2026-03-10T10:00"
+        content: "患者血流动力学逐步稳定，升压药减量，腹部症状改善，继续器官支持治疗。"
+        author: "谢军"
+      - type: "病程记录"
+        time: "2026-03-15T10:00"
+        content: "患者感染指标逐步下降，脏器功能恢复，转出ICU继续治疗。"
+        author: "谢军"
+    nursing_records:
+      - time: "2026-03-05T20:30"
+        level: "特级护理"
+        content: "持续中心静脉压监测、升压药微量泵泵入、记24小时出入量"
+      - time: "2026-03-06T11:00"
+        level: "特级护理"
+        content: "腹腔引流管冲洗，引流液性状监测"
+    orders:
+      - time: "2026-03-05T21:00"
+        type: "ICU"
+        content: "液体复苏、去甲肾上腺素升压、抑酸抑酶、抗感染"
+      - time: "2026-03-06T10:30"
+        type: "ICU"
+        content: "腹腔穿刺引流"
+    discharge_medications:
+      - name: "奥曲肽"
+        dosage: "0.1mg"
+        frequency: "q8h"
+        duration: "7天"
+      - name: "头孢哌酮舒巴坦"
+        dosage: "3g"
+        frequency: "q8h"
+        duration: "10天"
+    discharge_condition: "好转"
+    discharge_instructions: "低脂饮食，门诊随访淀粉酶及腹部CT，定期复查肝肾功能"

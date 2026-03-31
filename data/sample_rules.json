@@ -1,0 +1,335 @@
+{
+  "rules": [
+    {
+      "id": "rule_001",
+      "name": "病历书写时效-入院记录",
+      "description": "入院记录应在患者入院后24小时内完成书写，由值班医师签名确认。",
+      "type": "time_constraint",
+      "predicate": {
+        "field": "admission_record_completed",
+        "operator": "exists",
+        "value": null,
+        "description": "入院记录完成标志"
+      },
+      "keywords": ["入院记录", "24小时", "值班医师", "签名"],
+      "severity": 4,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "error",
+          "message": "入院记录未在规定时限内完成书写",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "rule_002",
+      "name": "诊断依据完整性",
+      "description": "主要诊断必须有明确的诊断依据，包括症状、体征、辅助检查结果等支撑材料。",
+      "type": "completeness",
+      "predicate": {
+        "field": "diagnosis_basis",
+        "operator": "exists",
+        "value": null,
+        "description": "诊断依据记录"
+      },
+      "keywords": ["诊断依据", "症状", "体征", "辅助检查"],
+      "severity": 5,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "error",
+          "message": "主要诊断缺少诊断依据或依据不充分",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "rule_003",
+      "name": "会诊制度执行",
+      "description": "需多学科会诊的患者，应在规定时限内完成会诊申请、科间会诊及会诊意见记录。",
+      "type": "required",
+      "predicate": {
+        "field": "consultation_completed",
+        "operator": "exists",
+        "value": null,
+        "description": "会诊完成标志"
+      },
+      "keywords": ["会诊", "多学科", "申请", "会诊意见"],
+      "severity": 4,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "warning",
+          "message": "会诊申请或会诊意见记录不完整",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "id": "rule_004",
+      "name": "手术安全核查",
+      "description": "择期手术术前必须完成手术安全核查表，由手术医师、麻醉医师、巡回护士三方签字确认。",
+      "type": "required",
+      "predicate": {
+        "field": "surgical_safety_check",
+        "operator": "exists",
+        "value": null,
+        "description": "手术安全核查表"
+      },
+      "keywords": ["手术安全核查", "术前", "三方签字", "麻醉", "护士"],
+      "severity": 5,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "error",
+          "message": "手术安全核查表缺失或签字不完整",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "rule_005",
+      "name": "知情同意书签署",
+      "description": "手术、麻醉、有创操作前必须签署知情同意书，内容应包括操作名称、目的、风险及替代方案。",
+      "type": "completeness",
+      "predicate": {
+        "field": "informed_consent_signed",
+        "operator": "equals",
+        "value": true,
+        "description": "知情同意书签署状态"
+      },
+      "keywords": ["知情同意", "手术", "麻醉", "有创操作", "风险"],
+      "severity": 5,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "error",
+          "message": "知情同意书未签署或内容不完整",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "rule_006",
+      "name": "医嘱规范性-抗菌药物",
+      "description": "使用抗菌药物应有明确用药指征，记录病原学检查结果，48小时内评估疗效。",
+      "type": "logic_consistency",
+      "predicate": {
+        "field": "antibiotic_indication",
+        "operator": "exists",
+        "value": null,
+        "description": "抗菌药物用药指征"
+      },
+      "keywords": ["抗菌药物", "用药指征", "病原学", "疗效评估"],
+      "severity": 4,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "warning",
+          "message": "抗菌药物使用缺乏用药指征或疗效评估记录",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "id": "rule_007",
+      "name": "病程记录规范性",
+      "description": "病程记录应按规定时限完成，重点记录患者病情变化、检验检查结果分析、诊疗意见调整等。",
+      "type": "required",
+      "predicate": {
+        "field": "progress_note_completed",
+        "operator": "exists",
+        "value": null,
+        "description": "病程记录完成标志"
+      },
+      "keywords": ["病程记录", "病情变化", "检验检查", "诊疗意见"],
+      "severity": 3,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "warning",
+          "message": "病程记录缺失或记录不规范",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "id": "rule_008",
+      "name": "护理记录完整性",
+      "description": "护理记录应与医疗记录保持一致，记录患者生命体征、护理措施及效果评价。",
+      "type": "logic_consistency",
+      "predicate": {
+        "field": "nursing_record_complete",
+        "operator": "equals",
+        "value": true,
+        "description": "护理记录完整标志"
+      },
+      "keywords": ["护理记录", "生命体征", "护理措施", "效果评价"],
+      "severity": 3,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "warning",
+          "message": "护理记录不完整或与医疗记录不一致",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "id": "rule_009",
+      "name": "药物过敏史记录",
+      "description": "所有患者必须记录药物过敏史，无过敏史者应明确记录「无药物过敏史」。",
+      "type": "required",
+      "predicate": {
+        "field": "allergy_record",
+        "operator": "exists",
+        "value": null,
+        "description": "过敏史记录"
+      },
+      "keywords": ["过敏史", "药物过敏", "过敏原"],
+      "severity": 5,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "error",
+          "message": "药物过敏史记录缺失",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "rule_010",
+      "name": "出院小结完整性",
+      "description": "出院小结应包含入院诊断、住院经过、出院诊断、治疗效果及出院后注意事项。",
+      "type": "completeness",
+      "predicate": {
+        "field": "discharge_summary_complete",
+        "operator": "equals",
+        "value": true,
+        "description": "出院小结完整标志"
+      },
+      "keywords": ["出院小结", "入院诊断", "出院诊断", "治疗效果", "注意事项"],
+      "severity": 3,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "warning",
+          "message": "出院小结内容不完整",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "id": "rule_011",
+      "name": "危急值报告及时性",
+      "description": "检验或检查发现危急值后，接收者应在30分钟内完成结果确认和临床处理。",
+      "type": "time_constraint",
+      "predicate": {
+        "field": "critical_value_handled",
+        "operator": "exists",
+        "value": null,
+        "description": "危急值处理记录"
+      },
+      "keywords": ["危急值", "30分钟", "结果确认", "临床处理"],
+      "severity": 5,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "error",
+          "message": "危急值未在规定时限内处理",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "rule_012",
+      "name": "输血知情同意",
+      "description": "输血前必须签署输血知情同意书，明确输血品种、数量、不良反应及注意事项。",
+      "type": "required",
+      "predicate": {
+        "field": "blood_transfusion_consent",
+        "operator": "equals",
+        "value": true,
+        "description": "输血知情同意签署状态"
+      },
+      "keywords": ["输血", "知情同意", "输血品种", "不良反应"],
+      "severity": 5,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "error",
+          "message": "输血知情同意书未签署",
+          "severity": "critical"
+        }
+      ]
+    },
+    {
+      "id": "rule_013",
+      "name": "死亡病例讨论",
+      "description": "患者死亡后应在一周内完成死亡病例讨论，记录死亡原因分析及经验教训。",
+      "type": "time_constraint",
+      "predicate": {
+        "field": "death_discussion_completed",
+        "operator": "exists",
+        "value": null,
+        "description": "死亡病例讨论记录"
+      },
+      "keywords": ["死亡病例讨论", "死亡原因", "经验教训"],
+      "severity": 3,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "warning",
+          "message": "死亡病例讨论未在规定时限内完成",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "id": "rule_014",
+      "name": "住院超过30天管理",
+      "description": "住院超过30天的患者需进行原因分析，填写住院超30天评估表，科室负责人审核。",
+      "type": "required",
+      "predicate": {
+        "field": "extended_stay_evaluation",
+        "operator": "exists",
+        "value": null,
+        "description": "住院超30天评估记录"
+      },
+      "threshold": 30,
+      "keywords": ["住院超30天", "原因分析", "评估表", "科室审核"],
+      "severity": 4,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "warning",
+          "message": "住院超30天患者未完成原因分析及评估",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "id": "rule_015",
+      "name": "病案首页规范性",
+      "description": "病案首页应填写完整，主要诊断编码准确，与病历记录内容一致。",
+      "type": "logic_consistency",
+      "predicate": {
+        "field": "front_page_complete",
+        "operator": "equals",
+        "value": true,
+        "description": "病案首页完整标志"
+      },
+      "keywords": ["病案首页", "诊断编码", "主要诊断", "病历一致"],
+      "severity": 4,
+      "enabled": true,
+      "actions": [
+        {
+          "type": "warning",
+          "message": "病案首页填写不完整或诊断编码不准确",
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}

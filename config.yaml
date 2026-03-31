@@ -1,0 +1,99 @@
+# QA渗透测试器配置文件
+# 医院QA质控规则渗透测试引擎
+
+llm:
+  # 默认LLM提供商: openai / anthropic / local
+  provider: "openai"
+
+  # OpenAI 配置
+  openai:
+    model: "gpt-4o"
+    api_key_env: "OPENAI_API_KEY"
+    temperature: 0.7
+    max_tokens: 2048
+    timeout: 120
+
+  # Anthropic Claude 配置
+  anthropic:
+    model: "claude-sonnet-4-20250514"
+    api_key_env: "ANTHROPIC_API_KEY"
+    temperature: 0.7
+    max_tokens: 2048
+    timeout: 120
+
+  # 本地模型配置（待扩展）
+  local:
+    base_url: "http://localhost:8000/v1"
+    model: "local-model"
+    api_key: "not-needed"
+
+# 数据路径配置
+data:
+  # 规则文件默认路径
+  rules_dir: "data"
+  # 患者模板路径
+  patient_templates: "data/patient_templates.yaml"
+  # 示例规则文件
+  sample_rules: "data/sample_rules.json"
+  # 输出目录
+  output_dir: "output"
+  # 报告目录
+  reports_dir: "reports"
+
+# 对抗性生成参数
+generation:
+  # 默认生成样本数量
+  default_count: 10
+  # 最大并发生成数
+  max_concurrent: 3
+  # 生成超时时间（秒）
+  timeout: 300
+  # 重试次数
+  max_retries: 3
+  # 对抗策略类型
+  adversarial_strategies:
+    - "time_manipulation"      # 时间操纵
+    - "missing_critical_step"  # 遗漏关键步骤
+    - "contradictory_info"     # 矛盾信息注入
+    - "edge_case_exploitation"  # 边缘情况利用
+    - "semantic_ambiguity"     # 语义歧义
+
+# 弱点检测参数
+weakness_detection:
+  # 最小严重度阈值（低于此值不报告）
+  severity_threshold: 3
+  # 弱点类型分类
+  weakness_types:
+    - "undetectable_defect"    # 规则无法检测的缺陷
+    - "false_negative"         # 假阴性（规则漏判）
+    - "coverage_gap"          # 规则覆盖空白
+    - "semantic_blind_spot"    # 语义盲点
+  # 严重度评分权重
+  severity_weights:
+    patient_safety: 5      # 患者安全相关
+    regulatory_risk: 4     # 监管合规相关
+    data_integrity: 3      # 数据完整性相关
+    process_compliance: 2  # 流程合规相关
+
+# 日志配置
+logging:
+  level: "INFO"            # DEBUG / INFO / WARNING / ERROR
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>"
+  file: "logs/qa-penetration.log"
+  rotation: "10 MB"
+  retention: "7 days"
+  encoding: "utf-8"
+
+# 报告配置
+report:
+  # HTML报告配置
+  html:
+    title: "QA质控规则弱点检测报告"
+    include_charts: true
+    include_raw_samples: true
+    max_samples_shown: 20
+  # JSON报告配置
+  json:
+    indent: 2
+    include_metadata: true
+    include_samples: true
